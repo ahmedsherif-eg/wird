@@ -34,10 +34,17 @@
   }
 
   function num(value, fallback) {
+    var miss = fallback === undefined ? 0 : fallback;
+
+    /* null وundefined و'' معناها «مفيش قيمة»، مش صفر */
+    if (value === null || value === undefined || value === '') {
+      return miss;
+    }
+
     var n = Number(value);
 
     if (isNaN(n)) {
-      return fallback === undefined ? 0 : fallback;
+      return miss;
     }
 
     return n;
@@ -262,10 +269,11 @@
       tenure: doc.tenure || both('طالب', 'Student'),
       memorised: num(doc.memorised),
       wird: {
+        assigned: !!wird,
         surah: (wird && wird.surah) || both('الفاتحة', 'Al-Fatihah'),
-        from: num(wird && wird.from, 1),
-        to: num(wird && wird.to, 7),
-        done: num(wird && wird.done)
+        from: wird ? num(wird.from) : 0,
+        to: wird ? num(wird.to) : 0,
+        done: wird ? num(wird.done) : 0
       },
       last: doc.last || (lastRec ? shortDate(lastRec.at) : both('—', '—')),
       status: doc.status || 'support',
@@ -539,6 +547,7 @@
     })[0] : null;
 
     var newMemorisation = {
+      exists: !!newest,
       surah: (newest && newest.surah) || (own && own.wird.surah) || both('الفاتحة', 'Al-Fatihah'),
       from: newest ? newest.from : (own ? own.wird.from : 1),
       to: newest ? newest.to : (own ? own.wird.to : 7),
@@ -546,6 +555,7 @@
     };
 
     var review = {
+      exists: !!due,
       surah: (due && due.surah) || both('', ''),
       from: due ? due.from : 0,
       to: due ? due.to : 0,
