@@ -336,6 +336,27 @@ const api = {
     return readyPromise;
   },
 
+  /* ---------- طلب حصة تجريبية (بيوصل السيرفر من غير حساب) ---------- */
+  async bookTrial(payload) {
+    if (!db) {
+      throw new Error('offline');
+    }
+
+    const ref = M.doc(M.collection(db, 'bookings'));
+
+    await M.setDoc(ref, {
+      name: String(payload.name || '').trim().slice(0, 80),
+      phone: String(payload.phone || '').trim().slice(0, 20),
+      level: String(payload.level || '').slice(0, 10),
+      note: String(payload.note || '').trim().slice(0, 500),
+      status: 'new',
+      source: 'landing',
+      createdAt: M.serverTimestamp()
+    });
+
+    return true;
+  },
+
   /* ---------- الحساب ---------- */
   async signIn(email, password) {
     try {
