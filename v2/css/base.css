@@ -1,0 +1,681 @@
+/* ============================================================
+   وِرد — المكوّنات المشتركة
+   أحمد شريف — Ahmed Sherif
+   ------------------------------------------------------------
+   كل حاجة بتتكرر في أكتر من صفحة: تصفير المتصفح، العناوين،
+   الأيقونات، الأزرار، التاجات، شارات الحالة، الكروت، الصور
+   الرمزية، حلقات التقدّم، التابات، الإشعار العائم، وحقول
+   الإدخال. الصفحات بتستعمل المكوّنات دي زي ما هي، وكل صفحة
+   بتحط تفاصيلها في ملفها في مجلد pages.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* الخلفية: توهج أخضر + خطوط كنتورية زي الموك أب */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 70% at 88% -12%, rgba(23, 92, 67, 0.6), transparent 62%),
+    radial-gradient(90% 55% at 8% 108%, rgba(14, 72, 52, 0.42), transparent 64%),
+    var(--bg);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: repeating-radial-gradient(circle at 90% -8%, rgba(233, 196, 106, 0.06) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(130% 95% at 88% 0%, #000 18%, transparent 72%);
+  mask-image: radial-gradient(130% 95% at 88% 0%, #000 18%, transparent 72%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- ٤. أدوات مساعدة / utilities ---------- */
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.tiny {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.mint {
+  color: var(--mint);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- ٥. الأيقونات / icons (mask + currentColor) ---------- */
+.ico {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+
+/* الأيقونات اللي لازم تتعكس مع اتجاه اللغة */
+[dir='rtl'] .ico-back,
+[dir='rtl'] .ico-chevron {
+  transform: scaleX(-1);
+}
+
+.ico-home { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.6 12 3l9 7.6'/%3E%3Cpath d='M5.4 9.4V21h13.2V9.4'/%3E%3Cpath d='M9.6 21v-6h4.8v6'/%3E%3C/svg%3E"); }
+.ico-video { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='13' height='12' rx='3.2'/%3E%3Cpath d='M15.5 10.8l5.2-3v8.4l-5.2-3z'/%3E%3C/svg%3E"); }
+.ico-book { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.8A2 2 0 0 1 6 3h13v18H6a2 2 0 0 0-2 2z'/%3E%3Cpath d='M4 19.2A2 2 0 0 1 6 17h13'/%3E%3C/svg%3E"); }
+.ico-chart { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4 20V9'/%3E%3Cpath d='M10 20V4'/%3E%3Cpath d='M16 20v-7'/%3E%3Cpath d='M21 20h-18'/%3E%3C/svg%3E"); }
+.ico-user { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6'/%3E%3C/svg%3E"); }
+.ico-users { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8.4' r='3.2'/%3E%3Cpath d='M2.8 20c0-3.3 2.9-5.4 6.2-5.4s6.2 2.1 6.2 5.4'/%3E%3Cpath d='M16.4 5.6a3 3 0 0 1 0 5.6'/%3E%3Cpath d='M18 14.8c2 .6 3.4 2.3 3.4 4.4'/%3E%3C/svg%3E"); }
+.ico-bell { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.6 1.5 5 1.5 5H5s1.5-1.4 1.5-5z'/%3E%3Cpath d='M10 18.5a2.2 2.2 0 0 0 4 0'/%3E%3C/svg%3E"); }
+.ico-back { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+.ico-chevron { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+.ico-search { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E"); }
+.ico-copy { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='12' height='12' rx='2.6'/%3E%3Cpath d='M15.5 5.5A2 2 0 0 0 13.5 3.5h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2'/%3E%3C/svg%3E"); }
+.ico-mic { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='9' y='2.8' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0'/%3E%3Cpath d='M12 18v3.2'/%3E%3C/svg%3E"); }
+.ico-play { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M8.5 5.2c0-.8.9-1.3 1.6-.9l9 6.2c.6.4.6 1.4 0 1.8l-9 6.2c-.7.4-1.6-.1-1.6-.9z'/%3E%3C/svg%3E"); }
+.ico-pause { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Crect x='7' y='4.5' width='3.6' height='15' rx='1.4'/%3E%3Crect x='13.4' y='4.5' width='3.6' height='15' rx='1.4'/%3E%3C/svg%3E"); }
+.ico-bookmark { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M6.5 4.2h11v16.3L12 16.4l-5.5 4.1z'/%3E%3C/svg%3E"); }
+.ico-share { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5.5' r='2.6'/%3E%3Ccircle cx='6' cy='12' r='2.6'/%3E%3Ccircle cx='18' cy='18.5' r='2.6'/%3E%3Cpath d='M8.4 10.8l7.2-4M8.4 13.2l7.2 4'/%3E%3C/svg%3E"); }
+.ico-note { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3.5' width='16' height='17' rx='3'/%3E%3Cpath d='M8 8.5h8M8 12.5h8M8 16.5h4'/%3E%3C/svg%3E"); }
+.ico-clock { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 7.4V12l3.2 2'/%3E%3C/svg%3E"); }
+.ico-calendar { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.6' y='5' width='16.8' height='15.4' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3.6 10h16.8'/%3E%3C/svg%3E"); }
+.ico-check { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E"); }
+.ico-globe { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.8'/%3E%3Cpath d='M3.4 12h17.2'/%3E%3Cpath d='M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8S9.6 5.6 12 3.2z'/%3E%3C/svg%3E"); }
+.ico-menu { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E"); }
+.ico-grid { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='3.6' y='3.6' width='7' height='7' rx='2'/%3E%3Crect x='13.4' y='3.6' width='7' height='7' rx='2'/%3E%3Crect x='3.6' y='13.4' width='7' height='7' rx='2'/%3E%3Crect x='13.4' y='13.4' width='7' height='7' rx='2'/%3E%3C/svg%3E"); }
+.ico-settings { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.1'/%3E%3Cpath d='M19.2 14.4a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1.1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.5-1.1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1h.2a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.4 1z'/%3E%3C/svg%3E"); }
+.ico-close { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.ico-star { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 3.4l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.6l5.9-.8z'/%3E%3C/svg%3E"); }
+.ico-flame { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2.8c.4 3.6-2.7 4.9-2.7 7.3 0 1.1.7 1.9 1.6 1.9.9 0 1.5-.8 1.5-2 1.7 1.4 2.8 3.2 2.8 5.2a5.3 5.3 0 1 1-10.6 0c0-3.5 2.5-5.8 4.3-7.9C10.5 5.6 12 3.8 12 2.8z'/%3E%3C/svg%3E"); }
+.ico-lock { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='4.6' y='10.2' width='14.8' height='10.4' rx='3'/%3E%3Cpath d='M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6'/%3E%3C/svg%3E"); }
+
+/* ---------- ٦. الأزرار / buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+/* الزر الذهبي الأساسي */
+.btn-gold {
+  background: linear-gradient(180deg, #F2D68E 0%, #E4BC62 55%, #D7AB52 100%);
+  color: var(--gold-ink);
+  box-shadow: var(--shadow-gold), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(180deg, #F8E0A4 0%, #EBC673 55%, #DDB25A 100%);
+}
+
+/* الزر الشفاف بحدود */
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-soft);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--line);
+  background: rgba(233, 196, 106, 0.06);
+}
+
+/* زر صغير */
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 13px;
+  border-radius: var(--radius-pill);
+}
+
+/* زر مربع للأيقونة */
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font-size: 18px;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  position: relative;
+}
+
+.icon-btn:hover {
+  border-color: var(--line);
+  color: var(--gold);
+}
+
+.icon-btn.is-gold {
+  border-color: var(--line);
+  color: var(--gold);
+  background: rgba(233, 196, 106, 0.07);
+}
+
+/* نقطة التنبيه */
+.dot-badge::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(233, 196, 106, 0.18);
+}
+
+/* ---------- ٧. التاجات / pills ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  border: 1px solid var(--line);
+  background: rgba(233, 196, 106, 0.08);
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.pill-green {
+  border-color: var(--line-green);
+  background: rgba(74, 206, 163, 0.1);
+  color: var(--mint);
+}
+
+.pill-plain {
+  border-color: var(--line-soft);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.pill .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(233, 196, 106, 0.16);
+}
+
+/* ---------- ٨. شارات الحالة / status badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-solid {
+  color: var(--mint);
+  background: rgba(74, 206, 163, 0.1);
+  border-color: rgba(74, 206, 163, 0.32);
+}
+
+.badge-good {
+  color: var(--gold);
+  background: rgba(233, 196, 106, 0.1);
+  border-color: rgba(233, 196, 106, 0.32);
+}
+
+.badge-redo,
+.badge-support {
+  color: #EA8C77;
+  background: rgba(224, 119, 95, 0.12);
+  border-color: rgba(224, 119, 95, 0.34);
+}
+
+/* ---------- ٩. الكروت / cards ---------- */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  box-shadow: var(--shadow-card);
+}
+
+.card-gold {
+  border-color: var(--line);
+}
+
+/* الكارت الأخضر الكبير (الحلقة / المحفوظ) */
+.card-emerald {
+  background:
+    radial-gradient(120% 120% at 88% -10%, rgba(31, 122, 92, 0.5), transparent 58%),
+    linear-gradient(160deg, #0E3B2B 0%, #0A2A1F 58%, #07201A 100%);
+  border: 1px solid rgba(233, 196, 106, 0.26);
+  border-radius: var(--radius);
+  box-shadow: 0 22px 44px -30px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.card-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line-soft);
+  border: 0;
+  margin: 0;
+}
+
+/* ---------- ١٠. الصور الرمزية / avatars ---------- */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  flex: 0 0 auto;
+  color: #07231A;
+  background: var(--mint);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.avatar-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+
+.avatar-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.avatar-gold { background: #E9C46A; color: #241704; }
+.avatar-blue { background: #7FB3E8; color: #0B2338; }
+.avatar-purple { background: #B79CEB; color: #1B0F33; }
+.avatar-mint { background: #4ACEA3; color: #06251B; }
+
+/* ترتيب الصور الرمزية فوق بعض */
+.avatar-stack {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.avatar-stack .avatar {
+  margin-inline-start: -10px;
+  border: 2px solid #0A2A1F;
+}
+
+.avatar-stack .avatar:first-child {
+  margin-inline-start: 0;
+}
+
+.avatar-more {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: 11.5px;
+}
+
+/* ---------- ١١. حلقات التقدّم / progress ---------- */
+/* الحلقة الدائرية */
+.ring {
+  --value: 65;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(from -90deg, var(--gold) calc(var(--value) * 1%), rgba(255, 255, 255, 0.07) 0);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #0A1A14;
+}
+
+.ring-inner {
+  position: relative;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.ring-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.ring-label {
+  font-size: 9.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* شريط أفقي */
+.bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  width: 100%;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+}
+
+.bar-mint > span {
+  background: linear-gradient(90deg, #2FA986, var(--mint));
+}
+
+/* ---------- ١٢. التابات والشرائح / tabs and chips ---------- */
+.tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-soft);
+}
+
+.tab {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 0.16s ease, background 0.16s ease;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.is-active {
+  background: linear-gradient(180deg, #F2D68E, #DDB25A);
+  color: var(--gold-ink);
+  box-shadow: 0 6px 16px -10px rgba(233, 196, 106, 0.8);
+}
+
+/* شرائح فلترة صغيرة */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.chip.is-active {
+  color: var(--gold);
+  border-color: var(--line);
+  background: rgba(233, 196, 106, 0.1);
+}
+
+/* ---------- ١٣. الإشعار العائم / toast ---------- */
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 92px;
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 32, 26, 0.96);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+  text-align: center;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- ١٤. حقول الإدخال / inputs ---------- */
+.field {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-soft);
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.field::placeholder {
+  color: var(--muted-2);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.7;
+}
+
+/* ---------- ١٥. تقليل الحركة / reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- زرار اللغة / language pill ----------
+   كان في صفحات التطبيق بس، والصفحة التعريفية كانت بتعرضه
+   من غير إطار. مكانه الصح هنا لأنه مكوّن مشترك. */
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(233, 196, 106, 0.08);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.lang-pill:hover {
+  background: rgba(233, 196, 106, 0.16);
+}
+
+.lang-pill .ico {
+  font-size: 14px;
+}
+
+/* ---------- العناصر المخفية / hidden elements ----------
+   hidden لوحده مش بيشتغل لو العنصر ليه display من الستايل. */
+[hidden] {
+  display: none !important;
+}
