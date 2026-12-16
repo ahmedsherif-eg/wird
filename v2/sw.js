@@ -16,7 +16,7 @@ var SHELL = [
   'css/tokens.css',
   'css/base.css',
   'css/pages/landing.css',
-  'assets/fonts/amiri-quran.woff2',
+  'assets/fonts/amiri-quran-2.woff2',
   'assets/favicon.svg',
   'js/data/model.js',
   'js/router.js',
