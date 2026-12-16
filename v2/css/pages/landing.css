@@ -371,6 +371,7 @@
 
 .feature-card {
   position: relative;
+  position: relative;
   padding: 22px;
   border-radius: var(--radius);
   border: 1px solid var(--line-soft);
@@ -493,9 +494,20 @@
 }
 
 .about-badges {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
+  align-items: stretch;
+}
+
+/* أول شارة بتاخد الصف كله، والباقي نصين متساويين — مفيش لفّ معوج */
+.about-badges .pill {
+  justify-content: center;
+  text-align: center;
+}
+
+.about-badges .pill:first-child {
+  grid-column: 1 / -1;
 }
 
 /* بانر الدعوة */
@@ -530,10 +542,19 @@
   padding: 24px 22px 34px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 14px;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
+}
+
+/* الموبايل: الأعمدة تحت بعض، وحقوق النشر آخر حاجة في الفوتر */
+@media (min-width: 700px) {
+  .site-foot {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .foot-note {
@@ -1345,3 +1366,144 @@
   }
 }
 
+
+
+/* ---------- قائمة الموبايل ---------- */
+.nav-burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0;
+  place-items: center;
+  gap: 4px;
+  flex-direction: column;
+}
+
+.nav-burger span {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 18px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(6, 15, 11, 0.98);
+}
+
+.mobile-menu a {
+  padding: 12px 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.mobile-menu .btn {
+  margin-top: 12px;
+  width: 100%;
+}
+
+@media (max-width: 899px) {
+  .nav-burger {
+    display: flex;
+  }
+
+  .site-actions .btn-ghost,
+  .site-actions .btn-gold {
+    display: none;
+  }
+
+  .mobile-menu:not([hidden]) {
+    display: flex;
+  }
+}
+
+
+/* ---------- القايمة المنسدلة: سهم من عندنا بدل سهم المتصفح ---------- */
+#book-level {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9B7B0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: left 14px center;
+  padding-inline-start: 40px;
+}
+
+
+/* ---------- الفوتر ---------- */
+.foot-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 16px;
+  padding-block: 8px 20px;
+}
+
+.foot-brand {
+  grid-column: 1 / -1;
+}
+
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.foot-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--muted-2);
+  text-transform: none;
+  margin: 0;
+}
+
+.foot-col a,
+.foot-col .link-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: start;
+  padding: 0;
+}
+
+.foot-col a:hover,
+.foot-col .link-btn:hover {
+  color: var(--gold);
+}
+
+@media (min-width: 700px) {
+  .foot-main {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    align-items: start;
+    gap: 26px;
+  }
+
+  .foot-brand {
+    grid-column: auto;
+  }
+}
+
+.legal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
