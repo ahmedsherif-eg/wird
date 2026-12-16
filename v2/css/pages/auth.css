@@ -1,0 +1,199 @@
+/* ============================================================
+   وِرد — شاشة الدخول
+   أحمد شريف — Ahmed Sherif
+   ------------------------------------------------------------
+   ستايل شاشة الدخول بس. مفيش أي لون ولا خط جديد: كل حاجة من
+   css/tokens.css، والمكوّنات (الكارت، الحقل، الزرار، التاب)
+   من css/base.css زي ما هي. اللي هنا ترتيب بس.
+   ============================================================ */
+
+/* ---------- ١. الإطار / the frame ---------- */
+.auth-app {
+  max-width: 460px;
+  padding-top: 26px;
+  padding-bottom: 40px;
+}
+
+.auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.auth-card {
+  padding: 22px;
+}
+
+/* ---------- ٢. التبويبين / the two tabs ---------- */
+.auth-tabs {
+  display: flex;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.auth-tabs .tab {
+  flex: 1 1 0;
+  text-align: center;
+}
+
+/* ---------- ٣. العنوان / the heading ---------- */
+.auth-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.auth-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+
+/* ---------- ٤. الفورم / the form ---------- */
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-field {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.auth-field .field {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.auth-error {
+  color: var(--red);
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* ---------- ٥. الفاصل وزرار جوجل / divider and Google ---------- */
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.auth-or .divider {
+  flex: 1 1 auto;
+}
+
+.auth-google {
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-google svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+/* ---------- ٦. تحت الكارت / below the card ---------- */
+.auth-forgot {
+  display: block;
+  margin: 14px auto 0;
+}
+
+.auth-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 14px;
+  line-height: 1.75;
+}
+
+.auth-back {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* ---------- ٧. صفحة الحساب / the account page ---------- */
+.acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.acc-row + .acc-row {
+  border-top: 1px solid var(--line-soft);
+}
+
+.acc-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.acc-value {
+  font-size: 13px;
+  font-weight: 700;
+  word-break: break-all;
+  text-align: end;
+}
+
+.acc-code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.acc-code .code-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.acc-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-top: 10px;
+}
+
+.acc-signout {
+  width: 100%;
+}
+
+/* ---------- ٩. الموبايل الصغير / small phones ---------- */
+@media (max-width: 380px) {
+  .auth-card {
+    padding: 18px;
+  }
+
+  .auth-tabs .tab {
+    padding: 9px 12px;
+  }
+}
+
+/* ---------- ٨. العناصر المخفية / hidden elements ----------
+   hidden لوحده مش بيشتغل لو العنصر ليه display من الستايل،
+   فبنضمنه هنا في الصفحتين دول بس. */
+[hidden] {
+  display: none !important;
+}

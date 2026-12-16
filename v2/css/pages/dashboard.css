@@ -1,0 +1,129 @@
+/* ============================================================
+   وِرد — إضافات على لوحة الشيخ
+   أحمد شريف — Ahmed Sherif
+   ------------------------------------------------------------
+   تفاصيل الشكل اللي بتخص لوحة الشيخ بس (أرقام اليوم، قايمة الطلبة، والحضور)،
+   واللي مالهاش لازمة في باقي الصفحات. بتتحمّل بعد الملفات
+   المشتركة، فبتقدر تعدّل عليها من غير ما تلمسها.
+   ============================================================ */
+
+.add-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* الفورم بيختفي لما يبقى مقفول / the form hides when it is closed */
+.add-form[hidden] {
+  display: none;
+}
+
+.add-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add-form-row .field {
+  flex: 1 1 130px;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 13px;
+}
+
+.status-pick {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-pick:focus {
+  outline: none;
+  border-color: var(--line);
+}
+
+.status-pick.is-solid {
+  color: var(--mint);
+  background: rgba(74, 206, 163, 0.1);
+  border-color: rgba(74, 206, 163, 0.32);
+}
+
+.status-pick.is-good {
+  color: var(--gold);
+  background: rgba(233, 196, 106, 0.1);
+  border-color: rgba(233, 196, 106, 0.32);
+}
+
+.status-pick.is-redo,
+.status-pick.is-support {
+  color: #EA8C77;
+  background: rgba(224, 119, 95, 0.12);
+  border-color: rgba(224, 119, 95, 0.34);
+}
+
+.status-pick option {
+  background: #0C1611;
+  color: var(--text);
+}
+
+/* أعمدة الجدول بعد ما زادت خانة الحالة / room for the status picker */
+@media (min-width: 900px) {
+  .st-head-row,
+  .st-row {
+    grid-template-columns: minmax(165px, 1.3fr) 1.1fr 0.85fr 1fr 0.75fr minmax(82px, 0.95fr) minmax(62px, 0.7fr);
+  }
+}
+
+/* الجدول بيرجع شكل كروت لحد ١٤٠٠ عشان الأعمدة ما تتزنقش */
+@media (min-width: 900px) and (max-width: 1399px) {
+  .st-head-row {
+    display: none;
+  }
+
+  .st-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: stretch;
+    padding: 14px;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 10px;
+  }
+
+  .st-cell-label {
+    display: inline;
+  }
+}
+
+.st-you {
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ---------- خطوات تسجيل الحلقة / recording steps ---------- */
+.rec-steps {
+  margin: 12px 0 0;
+  padding-inline-start: 18px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.rec-steps li + li {
+  margin-top: 4px;
+}
