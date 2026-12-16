@@ -38,6 +38,15 @@
   text-align: center;
 }
 
+/* ترتيب ثابت: «دخول» الأول على اليمين مهما كان التاب المختار */
+.auth-tabs .tab[data-auth-tab="in"] {
+  order: 1;
+}
+
+.auth-tabs .tab[data-auth-tab="up"] {
+  order: 2;
+}
+
 /* ---------- ٣. العنوان / the heading ---------- */
 .auth-title {
   font-size: 20px;
