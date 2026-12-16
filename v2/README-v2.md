@@ -4,7 +4,7 @@
 يفتح بسرعة على الموبايل. نفس التصميم بالحرف.
 
 ## الأرقام (Fast 3G، كاش فاضي، موبايل ٣٩٠×٨٤٤)
-| | قبل (/wird/) | بعد (/wird/v2/) |
+| | قبل (/wird/) | بعد (/wird-v2/) |
 |---|---|---|
 | HTML | ٢٥٧٣ كيلو مضغوط | ١٤ كيلو |
 | DOMContentLoaded | ١٢٨٠٧ مللي | ٥٣٢ مللي |
@@ -16,7 +16,7 @@
 
 ```js
 var MUSHAF_MODE = 'pdf';   // 'pdf' = ملف واحد كبير | 'chunks' = ١٦ ملف صغير
-var MUSHAF_PDF = '../assets/mushaf/mushaf-madinah.pdf';
+var MUSHAF_PDF  = '../wird/assets/mushaf/mushaf-madinah.pdf';
 ```
 
 - `'pdf'` (الحالي): بيقرا الملف الموجود في `/wird/assets/mushaf/` على نفس
@@ -28,7 +28,7 @@ var MUSHAF_PDF = '../assets/mushaf/mushaf-madinah.pdf';
 ```bash
 for i in $(seq 0 15); do s=$((i*40+1)); e=$(((i+1)*40)); \
   qpdf assets/mushaf/mushaf-madinah.pdf --pages . $s-$e -- \
-  wird/v2/assets/mushaf/chunks/c$(printf %02d $i).pdf; done
+  wird-v2/assets/mushaf/chunks/c$(printf %02d $i).pdf; done
 ```
 
 وبعدين غيّر `MUSHAF_MODE` لـ `'chunks'`. مفيش أي تغيير تاني مطلوب.

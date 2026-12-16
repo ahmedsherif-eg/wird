@@ -31,15 +31,14 @@
   html.booted #boot{display:none}
 </style>
 <div id="boot"><div class="boot-in"><div class="boot-mark">وِرد</div><div class="boot-line"><i></i></div><div class="boot-txt">بنجهّز وِرد…</div></div></div>
-<iframe class="wv" data-view="index"></iframe>
-<iframe class="wv" data-view="student"></iframe>
-<iframe class="wv" data-view="session"></iframe>
-<iframe class="wv" data-view="library"></iframe>
-<iframe class="wv" data-view="tracker"></iframe>
-<iframe class="wv" data-view="dashboard"></iframe>
-<iframe class="wv" data-view="mushaf"></iframe>
-<iframe class="wv" data-view="auth"></iframe>
-<iframe class="wv" data-view="account"></iframe>
+<script>
+/* السبلاش بيظهر أول زيارة بس — بعد كده الصفحة بتفتح على طول */
+try {
+  if (sessionStorage.getItem('wird.booted') === '1') {
+    document.documentElement.classList.add('booted');
+  }
+} catch (e) { /* متجاهل */ }
+</script>
 <template id="tpl-index" data-title="الرئيسية">
 <!DOCTYPE html>
 <!-- ============================================================
@@ -55,6 +54,7 @@
   <meta name="description" content="وِرد: حلقات تحفيظ القرآن المباشرة على زوم، ورد يومي، ولوح تسميع وملاحظات، ومتابعة لتقدّمك.">
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/landing.css">
@@ -87,8 +87,21 @@
         </button>
         <a class="btn btn-ghost btn-sm" href="#/student" target="_parent" data-i18n="landing.login">تسجيل الدخول</a>
         <button class="btn btn-gold btn-sm" type="button" data-book data-i18n="landing.bookTrial">احجز حصة تجريبية</button>
+
+        <button class="nav-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="landing.nav.menu" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
       </div>
 
+    </div>
+
+    <!-- قائمة الموبايل -->
+    <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+      <a href="#features" data-i18n="landing.nav.features">المميزات</a>
+      <a href="#classes" data-i18n="landing.nav.classes">الحلقات</a>
+      <a href="#about" data-i18n="landing.nav.about">عن الشيخ</a>
+      <a href="#/student" target="_parent" data-i18n="landing.login">تسجيل الدخول</a>
+      <button class="btn btn-gold btn-sm" type="button" data-book data-i18n="landing.bookTrial">احجز حصة تجريبية</button>
     </div>
   </header>
 
@@ -126,9 +139,9 @@
           <div class="phone-screen">
 
             <div class="phone-head">
-              <span class="avatar avatar-sm avatar-mint" data-phone-initial>أ</span>
+              <span class="avatar avatar-sm avatar-mint" data-phone-initial>و</span>
               <div class="phone-head-text">
-                <div class="phone-greet" data-phone-greet>أهلًا يا أحمد</div>
+                <div class="phone-greet" data-i18n="landing.mockGreet">ورد النهاردة</div>
                 <div class="phone-date" data-phone-date>الثلاثاء ١٥ ديسمبر</div>
               </div>
             </div>
@@ -136,7 +149,7 @@
             <div class="phone-card">
               <span class="phone-pill" data-class-in>تبدأ بعد ٢ ساعة</span>
               <div class="phone-card-title" data-i18n="student.className">حلقة التجويد</div>
-              <div class="phone-card-sub" data-i18n="student.classMeta">مع الشيخ عبد الرحمن · ٨ طلاب</div>
+              <div class="phone-card-sub" data-i18n="landing.mockClassMeta">مع الشيخ عبد الرحمن</div>
               <span class="phone-btn" data-i18n="student.enter">ادخل الحلقة</span>
             </div>
 
@@ -159,22 +172,7 @@
           </div>
         </div>
 
-        <div class="float-chip float-chip-a">
-          <i class="ico ico-chart"></i>
-          <span>
-            <strong data-chip="accuracy">٩٢٪</strong>
-            <small data-i18n="student.kpiAccuracy">دقة التسميع</small>
-          </span>
-        </div>
-
-        <div class="float-chip float-chip-b">
-          <i class="ico ico-star"></i>
-          <span>
-            <strong data-chip="streak">١٤</strong>
-            <small data-i18n="common.streak">يوم متواصل</small>
-          </span>
-        </div>
-      </div>
+        
 
     </div>
   </section>
@@ -300,19 +298,51 @@
 
   <!-- ============ الفوتر ============ -->
   <footer class="site-foot">
-    <div class="brand">
-      <span class="brand-mark"><i class="ico ico-book"></i></span>
-      <span class="brand-text">
-        <strong data-i18n="meta.brand">وِرد</strong>
-        <small data-i18n="landing.footer.made">اتعمل بحب لطلبة القرآن.</small>
-      </span>
+    <div class="foot-main">
+      <div class="foot-brand">
+        <span class="brand-mark"><i class="ico ico-book"></i></span>
+        <span class="brand-text">
+          <strong data-i18n="meta.brand">وِرد</strong>
+          <small data-i18n="landing.footer.made">اتعمل بحب لطلبة القرآن.</small>
+        </span>
+      </div>
+
+      <div class="foot-col">
+        <h3 class="foot-title" data-i18n="landing.footer.site">الموقع</h3>
+        <a href="#features" data-i18n="landing.nav.features">المميزات</a>
+        <a href="#classes" data-i18n="landing.nav.classes">الحلقات</a>
+        <a href="#about" data-i18n="landing.nav.about">عن الشيخ</a>
+      </div>
+
+      <div class="foot-col">
+        <h3 class="foot-title" data-i18n="landing.footer.account">حسابك</h3>
+        <a href="#/student" target="_parent" data-i18n="landing.login">تسجيل الدخول</a>
+        <a href="#/auth" target="_parent" data-i18n="landing.footer.signup">حساب جديد</a>
+        <button class="link-btn" type="button" data-book data-i18n="landing.bookTrial">احجز حصة تجريبية</button>
+      </div>
+
+      <div class="foot-col">
+        <h3 class="foot-title" data-i18n="landing.footer.help">المساعدة</h3>
+        <a href="#privacy" data-legal="privacy" data-i18n="landing.footer.privacy">سياسة الخصوصية</a>
+        <a href="#terms" data-legal="terms" data-i18n="landing.footer.terms">شروط الاستخدام</a>
+        <button class="link-btn" type="button" data-book data-i18n="landing.footer.support">الدعم</button>
+        <a class="foot-wa" data-whatsapp hidden target="_blank" rel="noopener"></a>
+      </div>
     </div>
-    <div class="foot-links">
-      <a href="#/student" target="_parent" data-i18n="landing.login">تسجيل الدخول</a>
-      <a href="#/dashboard" target="_parent" data-i18n="nav.dashboard">لوحي</a>
-    </div>
+
     <p class="foot-note" data-i18n="landing.footer.rights">© ٢٠٢٦ وِرد. كل الحقوق محفوظة.</p>
   </footer>
+
+  <!-- ============ نافذة الخصوصية والشروط ============ -->
+  <div class="modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" type="button" data-close-legal aria-label="إغلاق" data-i18n-aria="common.close">
+        <i class="ico ico-close"></i>
+      </button>
+      <h2 class="modal-title" id="legal-title" data-legal-title></h2>
+      <div class="legal-body" data-legal-body></div>
+    </div>
+  </div>
 
   <!-- ============ مودال الحجز ============ -->
   <div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title">
@@ -347,8 +377,14 @@
           </select>
         </div>
 
+        <div class="form-field">
+          <label class="form-label" for="book-note" data-i18n="landing.form.note">ملاحظة (اختياري)</label>
+          <textarea class="field" id="book-note" name="note" rows="3" maxlength="500" data-i18n-placeholder="landing.form.notePh" placeholder="وقتك المناسب، أو أي حاجة تحب تقولها"></textarea>
+        </div>
+
+        <p class="form-error" data-send-error hidden data-i18n="landing.form.errSend">مقدرناش نبعت الطلب دلوقتي. جرّب تاني بعد شوية.</p>
+
         <button class="btn btn-gold modal-submit" type="submit" data-i18n="landing.form.submit">ابعت الطلب</button>
-        <p class="modal-demo" data-i18n="landing.form.demo">نسخة تجريبية: البيانات محفوظة على جهازك بس.</p>
       </form>
 
       <div class="modal-success">
@@ -389,6 +425,7 @@
   <title>وِرد — الرئيسية</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -559,6 +596,7 @@
   <title>وِرد — حلقة التجويد</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -586,7 +624,13 @@
     <div class="stack">
 
       <!-- ============ كارت زوم ============ -->
-      <section class="card card-emerald zoom-card">
+            <section class="card session-empty" data-session-empty hidden>
+        <h2 class="about-title" data-i18n="v3.session.emptyTitle">مفيش حلقة قادمة دلوقتي</h2>
+        <p class="about-text" data-i18n="v3.session.emptyBody">أول ما الشيخ يجدول حلقة جديدة، هتلاقيها هنا بموعدها ولينك الزوم.</p>
+        <a class="btn btn-ghost btn-sm" href="#/student" target="_parent" data-i18n="v3.session.emptyCta">رجوع للرئيسية</a>
+      </section>
+
+<section class="card card-emerald zoom-card" data-session-zoom>
         <div class="zoom-pills">
           <span class="pill pill-green" data-i18n="session.startsIn">تبدأ بعد ساعتين</span>
           <span class="pill">
@@ -617,7 +661,7 @@
       </section>
 
       <!-- ============ تفاصيل الحلقة ============ -->
-      <section class="card detail-list">
+      <section class="card detail-list" data-session-details>
 
         <div class="detail-row">
           <span class="detail-icon"><i class="ico ico-clock"></i></span>
@@ -780,6 +824,7 @@
   <title>وِرد — الدروس المسجلة</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -803,11 +848,16 @@
         <span data-lang-label>EN</span>
       </button>
     </header>
+    <section class="card lib-empty" data-lib-empty hidden>
+      <h2 class="about-title" data-i18n="v3.lib.emptyTitle">مفيش دروس مسجّلة لسه</h2>
+      <p class="about-text" data-i18n="v3.lib.emptyBody">أول ما الشيخ يضيف درس للحلقة، هتلاقيه هنا مع ملاحظاتك عليه.</p>
+      <a class="btn btn-ghost btn-sm" href="#/student" target="_parent" data-i18n="v3.lib.emptyCta">رجوع للرئيسية</a>
+    </section>
 
     <div class="stack">
 
       <!-- ============ المشغّل ============ -->
-      <section class="card player">
+      <section class="card player" data-lib-player>
 
         <div class="player-stage">
           <span class="pill pill-green player-badge">
@@ -851,7 +901,7 @@
       </section>
 
       <!-- ============ عن الدرس ============ -->
-      <section class="card about-card">
+      <section class="card about-card" data-lib-about>
         <h2 class="about-title" data-i18n="library.about">عن الدرس</h2>
         <p class="about-text" data-lesson-desc>الدرس الرابع من سلسلة التجويد: الإظهار والإدغام والقلب، مع أمثلة من جزء عمّ، وتدريب تسميع في آخر الدرس.</p>
       </section>
@@ -964,6 +1014,7 @@
   <title>وِرد — متابعة الحفظ</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -1135,6 +1186,7 @@
   <title>وِرد — لوحة الشيخ</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -1433,6 +1485,7 @@
   <title>وِرد — الدخول</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -1496,17 +1549,17 @@
       </div>
 
       <button class="btn btn-ghost auth-google" type="button" data-auth-google>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11v2.8h4.1c-.2 1.1-1.4 3.2-4.1 3.2a4.6 4.6 0 0 1 0-9.2c1.3 0 2.2.6 2.7 1.1l1.9-1.8C15.5 6 13.9 5.3 12 5.3a6.7 6.7 0 1 0 0 13.4c3.9 0 6.4-2.7 6.4-6.5 0-.4 0-.8-.1-1.2H12z"/></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.3 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.4 0 20.1 0 24s1 7.6 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.5-5.5l-7.6-5.9c-2.1 1.4-4.8 2.4-7.9 2.4-6.4 0-11.7-3.8-13.6-9.3l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
         <span data-i18n="v3.auth.google">الدخول بحساب جوجل</span>
       </button>
 
       <button class="link-btn auth-forgot" type="button" data-auth-forgot data-i18n="v3.auth.forgot">نسيت الباسورد؟</button>
 
-      <p class="auth-note" data-i18n="v3.auth.roleNote">أي حد بيعمل حساب بيبدأ طالب. حساب الشيخ بيتفعّل من إدارة الحلقات.</p>
+      <p class="auth-note" data-auth-role-note hidden data-i18n="v3.auth.roleNote">بعد ما تعمل حسابك، ابعت كود حسابك للشيخ عشان يربطك بحلقتك.</p>
+
+      <a class="auth-back link-btn" href="#/index" target="_parent" data-i18n="v3.auth.backHome">رجوع للرئيسية</a>
 
     </section>
-
-    <a class="auth-back link-btn" href="#/index" target="_parent" data-i18n="v3.auth.backHome">رجوع للرئيسية</a>
 
   </main>
 
@@ -1539,6 +1592,7 @@
   <title>وِرد — حسابي</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -1662,6 +1716,7 @@
   <title>وِرد — مصحفي</title>
   <meta name="theme-color" content="#060F0B">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages/app.css">
@@ -1820,11 +1875,48 @@
 </template>
 <script src="js/data/model.js" defer></script>
 <script src="js/router.js" defer></script>
-<script type="module" src="js/firebase.js"></script>
+<script>
+/* فايربيز بيتحمّل بس لما يبقى له لازمة (دخول، حساب، أو حجز) —
+   عشان الصفحة التعريفية تفتح خفيفة من غير ١.١ ميجا زيادة. */
+window.WirdBoot = {
+  loading: null,
+  load: function () {
+    var self = this;
+
+    if (window.WirdApp) {
+      return Promise.resolve(window.WirdApp);
+    }
+
+    if (!self.loading) {
+      self.loading = new Promise(function (resolve) {
+        var tag = document.createElement('script');
+
+        tag.type = 'module';
+        tag.src = 'js/firebase.js';
+        tag.onload = function () {
+          if (window.WirdApp && window.WirdApp.whenReady) {
+            window.WirdApp.whenReady().then(function () { resolve(window.WirdApp); });
+          } else {
+            resolve(window.WirdApp || null);
+          }
+        };
+        tag.onerror = function () { resolve(null); };
+        document.body.appendChild(tag);
+      });
+    }
+
+    return self.loading;
+  }
+};
+</script>
 <script>
 /* نقفل السكيلتون أول ما أول صفحة تظهر، ومعاه سقف ٨ ثواني */
 (function () {
-  function done() { document.documentElement.classList.add('booted'); }
+  function done() {
+    document.documentElement.classList.add('booted');
+
+    try { sessionStorage.setItem('wird.booted', '1'); } catch (e) { /* متجاهل */ }
+  }
   var tries = 0;
   var timer = setInterval(function () {
     tries += 1;
