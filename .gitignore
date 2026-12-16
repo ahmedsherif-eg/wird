@@ -1,0 +1,16 @@
+# نظام التشغيل والمحرر
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# الحزم والأدوات
+node_modules/
+npm-debug.log*
+.firebase/
+*.log
+
+# ملفات محلية مؤقتة
+*.tmp
+*.bak

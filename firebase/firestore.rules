@@ -1,0 +1,206 @@
+rules_version = '2';
+
+/* ============================================================
+   وِرد — قواعد أمان Firestore
+   Wird — Firestore security rules
+   ------------------------------------------------------------
+   القاعدة العامة: كل حاجة مقفولة إلا اللي مكتوب هنا صريح.
+   مفيش قراءة ولا كتابة من غير تسجيل دخول.
+
+   كيف تشتغل الأدوار:
+   - كل مستخدم ليه مستند في users/{uid} فيه role:
+     'student' أو 'sheikh' أو 'admin'.
+   - الأدمن بيتضاف يدوي من Firebase console في admins/{uid}
+     (مفيش أي طريقة من الموقع إن حد يبقى أدمن).
+   ============================================================ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ---------- مساعدات / helpers ---------- */
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function me() {
+      return request.auth.uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(me()));
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(me())).data.role;
+    }
+
+    function isSheikh() {
+      return signedIn() && myRole() == 'sheikh';
+    }
+
+    function shortText(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    /* ---------- المستخدمون / users ---------- */
+
+    match /users/{uid} {
+      allow read: if signedIn() && (me() == uid || isAdmin());
+
+      /* المستخدم بيعمل مستنده بنفسه، ودور 'student' بس */
+      allow create: if me() == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.keys().hasAll(['email', 'role'])
+        && request.resource.data.keys().hasOnly(['email', 'displayName', 'role', 'lang', 'createdAt', 'updatedAt'])
+        && shortText(request.resource.data.email, 320);
+
+      /* الدور مش بيتغيرش من الموقع */
+      allow update: if isAdmin()
+        || (me() == uid && request.resource.data.role == resource.data.role);
+
+      allow delete: if isAdmin();
+
+      /* نسخة بيانات التطبيق — صاحبها بس */
+      match /app/{docId} {
+        allow read, write: if me() == uid;
+      }
+    }
+
+    /* ---------- الأدمنز / admins ---------- */
+    /* من الـ console بس */
+    match /admins/{uid} {
+      allow read: if me() == uid || isAdmin();
+      allow write: if false;
+    }
+
+    /* ---------- الطلبة / students ---------- */
+
+    match /students/{id} {
+      allow read: if signedIn() && (
+        resource.data.sheikhId == me()
+        || resource.data.userId == me()
+        || isAdmin()
+      );
+
+      allow create: if isSheikh()
+        && request.resource.data.sheikhId == me()
+        && request.resource.data.keys().hasAll(['sheikhId', 'name', 'level', 'status'])
+        && request.resource.data.status in ['solid', 'good', 'redo', 'support']
+        && shortText(request.resource.data.status, 20);
+
+      allow update: if isAdmin() || (
+        isSheikh()
+        && resource.data.sheikhId == me()
+        && request.resource.data.sheikhId == me()
+      );
+
+      allow delete: if isAdmin() || (
+        isSheikh() && resource.data.sheikhId == me()
+      );
+    }
+
+    /* ---------- الحلقات / sessions ---------- */
+
+    match /sessions/{id} {
+      allow read: if signedIn();
+
+      allow create: if isSheikh()
+        && request.resource.data.sheikhId == me()
+        && request.resource.data.keys().hasAll(['sheikhId', 'name', 'startsAt', 'durationMin']);
+
+      allow update, delete: if isAdmin() || (
+        isSheikh() && resource.data.sheikhId == me()
+      );
+    }
+
+    /* ---------- الدروس / lessons ---------- */
+
+    match /lessons/{id} {
+      allow read: if signedIn();
+
+      allow create: if isSheikh()
+        && request.resource.data.keys().hasAll(['track', 'title', 'durationSec'])
+        && request.resource.data.track in ['tajweed', 'tafsir', 'hifz'];
+
+      allow update, delete: if isAdmin() || isSheikh();
+    }
+
+    /* ---------- الورد اليومي / wirds ---------- */
+
+    match /wirds/{id} {
+      allow read: if signedIn() && (
+        resource.data.studentUserId == me()
+        || resource.data.sheikhId == me()
+        || isAdmin()
+      );
+
+      allow create, update: if signedIn() && (
+        request.resource.data.studentUserId == me()
+        || (isSheikh() && request.resource.data.sheikhId == me())
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    /* ---------- التسميع / recitations ---------- */
+
+    match /recitations/{id} {
+      allow read: if signedIn() && (
+        resource.data.studentUserId == me()
+        || resource.data.sheikhId == me()
+        || isAdmin()
+      );
+
+      allow create: if signedIn() && (
+        request.resource.data.studentUserId == me()
+        || (isSheikh() && request.resource.data.sheikhId == me())
+      );
+
+      allow update, delete: if isAdmin() || (
+        isSheikh() && resource.data.sheikhId == me()
+      );
+    }
+
+    /* ---------- الحضور / attendance ---------- */
+
+    match /attendance/{id} {
+      allow read: if signedIn() && (
+        resource.data.studentUserId == me()
+        || resource.data.sheikhId == me()
+        || isAdmin()
+      );
+
+      allow create, update: if isAdmin() || (
+        isSheikh() && request.resource.data.sheikhId == me()
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    /* ---------- الملاحظات / notes ---------- */
+
+    match /notes/{id} {
+      allow read: if signedIn() && (
+        resource.data.studentUserId == me()
+        || resource.data.sheikhId == me()
+        || isAdmin()
+      );
+
+      allow create, update: if signedIn() && (
+        request.resource.data.studentUserId == me()
+        || (isSheikh() && request.resource.data.sheikhId == me())
+      );
+
+      allow delete: if isAdmin() || (
+        isSheikh() && resource.data.sheikhId == me()
+      );
+    }
+
+    /* ---------- الباقي: ممنوع / deny everything else ---------- */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
