@@ -9,7 +9,7 @@
    ============================================================ */
 'use strict';
 
-var VERSION = 'wird-v2-2';
+var VERSION = 'wird-v2-3';
 var SHELL = [
   'index.html',
   'css/shell.css',
