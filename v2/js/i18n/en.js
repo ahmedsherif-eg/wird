@@ -68,7 +68,7 @@ WirdI18n.register('en', {
 
   /* ---------- Landing page ---------- */
   landing: {
-    nav: { features: 'Features', classes: 'Classes', about: 'About' },
+    nav: { features: 'Features', classes: 'Classes', about: 'About', menu: 'Menu' },
     login: 'Log in',
     bookTrial: 'Book a trial class',
     heroBadge: 'Live class on Zoom every week',
