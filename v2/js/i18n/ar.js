@@ -68,7 +68,7 @@ WirdI18n.register('ar', {
 
   /* ---------- الصفحة الرئيسية (التعريفية) ---------- */
   landing: {
-    nav: { features: 'المميزات', classes: 'الحلقات', about: 'عن الشيخ' },
+    nav: { features: 'المميزات', classes: 'الحلقات', about: 'عن الشيخ', menu: 'القائمة' },
     login: 'تسجيل الدخول',
     bookTrial: 'احجز حصة تجريبية',
     heroBadge: 'حلقة مباشرة على زوم كل أسبوع',
