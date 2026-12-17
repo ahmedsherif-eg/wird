@@ -161,7 +161,7 @@
   }
 
   function loadQuran() {
-    return loadJson('assets/quran/quran.json', 'quran', window.WIRD_QURAN).then(function (data) {
+    return loadJson('assets/quran/quran-data-v2.json', 'quran', window.WIRD_QURAN).then(function (data) {
       state.quran = data;
 
       return data;
@@ -209,9 +209,9 @@
     }
 
     try {
-      return new URL('assets/pdfjs/pdf.worker.min.js', base).href;
+      return new URL('assets/pdfjs/wird-pdf.worker.min.js', base).href;
     } catch (e) {
-      return 'assets/pdfjs/pdf.worker.min.js';
+      return 'assets/pdfjs/wird-pdf.worker.min.js';
     }
   }
 
